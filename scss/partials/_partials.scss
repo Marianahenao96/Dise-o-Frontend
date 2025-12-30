@@ -1,0 +1,500 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Base styles
+* {
+  margin: 0;
+}
+
+body {
+  background-color: v.$beige;
+}
+
+// Tipografia
+p {
+  @extend %font-gray; 
+  text-align: justify;
+  margin: 10px;
+  @include m.font-style(16px, v.$font-family);
+}
+
+h1 {
+  @extend %font-rgba; 
+  @extend %center-text;
+  @include m.font-style(40px, v.$font-family);
+}
+
+h2 {
+  background-image: url("https://images.pexels.com/photos/172277/pexels-photo-172277.jpeg");
+  padding: 1%;
+  margin: 3px;
+  @extend %border;
+  color: v.$antiquewhite;
+  @extend %center-text;
+}
+
+h3, h5 {
+  @extend %font-rgba;
+  @extend %center-text;
+  padding: 20px;
+
+  &.h3 {
+    @include m.font-style(1.5rem, v.$font-family);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+  }
+
+  &.h5 {
+    padding: 20px;
+    @include m.font-style(20px, v.$font-family);
+  }
+}
+
+
+// Sections
+.headed {
+  @include m.center-content;
+  padding: 1%;
+  margin: 3px;
+  border: 3px solid v.$goldenrod;
+
+  &.shadow {
+    justify-content: space-around;
+    margin: 0 0 40px 0;
+    list-style: none;
+    background-color: white;
+    @include m.shadow(v.$shadow-headed);
+  }
+}
+
+.prominent {
+  @include m.center-content;
+  padding: 0 20px;
+  margin: 20px 0;
+}
+
+.imagePrincipal {
+  width: 1080px;
+  height: 360px;
+  @include m.center-content;
+  object-fit: cover;
+  @include m.rounded(16px);
+}
+
+.cheese1 {
+  @include m.center-content;
+  flex-direction: row;
+  margin: 10px 0;
+}
+
+.cheese2 {
+  width: 300px;
+  height: 300px;
+  margin: 0 5px;
+  @include m.rounded(16px);
+}
+
+.btn {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  bottom: 20px;
+  right: 20px;
+  @include m.center-content;
+  z-index: 1000;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.pie {
+  @include m.center-content;
+  flex-direction: column;
+  background-color: v.$blanchedalmond;
+  padding: 20px 40px;
+  border-top: 2px solid v.$e2ded0;
+  @include m.font-style(16px, v.$font-family-pie);
+
+  a {
+    color: v.$color-pie;
+    margin: 10px;
+  }
+
+  .pie1 {
+    padding: 20px;
+    @include m.rounded(8px);
+    border: 3px solid rgb(220, 183, 91);
+    @include m.shadow(v.$shadow-pie1);
+    max-width: 250px;
+    margin: 0 auto;
+    text-align: center;
+    text-decoration: none;
+    list-style: none;
+  }
+}
+
+.social-icons {
+  @include m.center-content;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.icono {
+  width: 30px;
+
+  &:hover {
+    transform: scale(1.2);
+    transition: transform 0.3s ease;
+    filter: brightness(1.2);
+  }
+}
+
+// Points of Sale
+.point {
+  color: v.$antiquewhite;
+  text-align: justify;
+  @include m.font-style(20px, v.$font-family);
+}
+
+.gridcontainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas: 
+    "img dir"
+    "img dir"
+    "img dir";
+  place-items: center;
+  padding: 20px;
+
+  img {
+    width: 400px;
+    height: 400px;
+    margin-right: 15px;
+    border: 3px solid v.$rgba;
+    @include m.rounded(16px);
+  }
+
+  .text {
+    @include m.font-style(20px, v.$font-family);
+    line-height: 1.5;
+  }
+}
+.products {
+  @include m.center-content;
+  flex-direction: row;
+  margin: 10px 0;   
+
+  .products1 {
+    width: 300px;
+    height: 300px;
+    margin: 0 5px;
+    @include m.rounded(16px);
+  }
+}
+
+// Blog
+.blog {
+  @include m.center-content;
+  flex-direction: column;
+
+  .video1 {
+    width: 90vw;
+    max-width: 80%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+    padding: 10px;
+    @include m.rounded(16px);
+  }
+  
+}
+
+// Contact
+.formulario {
+  @include m.center-content;
+  margin: 0;
+
+  form {
+    background-color: #fff;
+    padding: 20px;
+    @include m.rounded(8px);
+    @include m.shadow(v.$shadow-form);
+    width: 300px;
+
+    label {
+      display: block;
+      @include m.font-style(14px, v.$font-family);
+      color: v.$color-form;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 70%;
+      padding: 3px;
+      margin-bottom: 5px;
+      border: 1px solid v.$color-input-border;
+      @include m.rounded(4px);
+      @include m.font-style(14px, v.$font-family);
+
+      &:focus {
+        border-color: v.$color-input-focus;
+        outline: none;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+      }
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 5px;
+      background-color: v.$color-btn;
+      color: #fff;
+      border: none;
+      @include m.rounded(4px);
+      @include m.font-style(16px, v.$font-family);
+
+      &:hover {
+        background-color: v.$color-btn-hover;
+      }
+    }
+  }
+}
+
+
+// Media Queries
+@media screen and (max-width: 1024px) {
+  .menu {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px 0;
+  }
+
+  .btn {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  h1 {
+    @include m.font-style(32px, v.$font-family);
+    text-align: center;
+  }
+
+  h2 {
+    @include m.font-style(28px, v.$font-family);
+    margin: 15px 0;
+  }
+
+  h3 {
+    @include m.font-style(1.4rem, v.$font-family);
+    text-align: center;
+    padding: 20px;
+  }
+
+  h4, h5 {
+    @include m.font-style(1.2rem, v.$font-family);
+    text-align: center;
+    padding: 20px;
+  }
+
+  p {
+    padding: 5px;
+    margin: 10px 15px;
+    text-align: justify;
+    @include m.font-style(18px, v.$font-family);
+    line-height: 1.8;
+  }
+
+  .imagePrincipal {
+    width: 100%;
+    height: 250px;
+  }
+
+  .cheese2 {
+    width: 300px;
+    height: 300px;
+    margin: 0 10px;
+  }
+
+  .cheese1 {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .pie {
+    padding: 15px 25px;
+    @include m.font-style(16px, v.$font-family-pie);
+    text-align: center;
+
+    a {
+      @include m.font-style(16px, v.$font-family-pie);
+      margin: 8px;
+    }
+  }
+
+  .pie1 {
+    max-width: 80%;
+    padding: 20px;
+    @include m.font-style(16px, v.$font-family-pie);
+  }
+
+  .icono {
+    @include m.center-content;
+    width: 30px;
+  }
+
+  .gridcontainer {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: 
+      "img dir";
+    padding: 15px;
+
+    img {
+      width: 350px;
+      height: 350px;
+      margin: 0;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .menu {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+  }
+
+  .btn {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  h1 {
+    @include m.font-style(28px, v.$font-family);
+    text-align: center;
+  }
+
+  h2 {
+    @include m.font-style(24px, v.$font-family);
+    margin: 10px 0;
+  }
+
+  h3 {
+    @include m.font-style(1.2rem, v.$font-family);
+    text-align: center;
+    padding: 15px;
+  }
+
+  h4, h5 {
+    @include m.font-style(1rem, v.$font-family);
+    text-align: center;
+    padding: 20px;
+  }
+
+  p {
+    padding: 5px;
+    margin: 10px;
+    text-align: justify;
+    @include m.font-style(16px, v.$font-family);
+    line-height: 1.6;
+  }
+
+  .imagePrincipal {
+    width: 100%;
+    height: 200px;
+  }
+
+  .cheese2 {
+    width: 350px;
+    height: 350px;
+    margin: 0;
+    padding: 10px;
+  }
+
+  .cheese1 {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .pie {
+    padding: 10px 15px;
+    @include m.font-style(14px, v.$font-family-pie);
+    text-align: center;
+
+    a {
+      @include m.font-style(14px, v.$font-family-pie);
+      margin: 5px;
+    }
+  }
+
+  .pie1 {
+    max-width: 100%;
+    padding: 10px;
+    @include m.font-style(14px, v.$font-family-pie);
+  }
+
+  .icono {
+    @include m.center-content;
+    width: 25px;
+  }
+
+  .gridcontainer {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: 
+      "img"
+      "dir";
+    padding: 10px;
+
+    img {
+      width: 350px;
+      height: 350px;
+      margin: 0;
+    }
+  }
+
+  .products {
+    flex-direction: column;
+    align-items: center;
+
+    &1 {
+      width: 350px;
+      height: 350px;
+      margin-bottom: 15px;
+    }
+  }
+
+  .video1 {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 10px auto;
+  }
+
+  form {
+    width: 100%;
+    padding: 15px;
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 5px;
+    }
+
+    button[type="submit"] {
+      padding: 10px;
+      @include m.font-style(14px, v.$font-family);
+    }
+  }
+}
